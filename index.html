@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Lexicon Visualizer | 软件术语视觉字典</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2338bdf8'/%3E%3Ctext x='50' y='72' font-family='Inter, Arial, sans-serif' font-size='60' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ESL%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'PingFang SC', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.2);
+        }
+        .category-btn.active {
+            background-color: #38bdf8;
+            color: #0f172a;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+        .term-tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .category-section {
+            display: none;
+        }
+        .category-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+
+    <!-- Header -->
+    <header class="max-w-7xl mx-auto mb-12 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400 mb-4">
+            Software Lexicon Visualizer
+        </h1>
+        <p class="text-slate-400 text-lg">探索软件世界的"黑话"与核心术语 | 掌握80%常用软件英语</p>
+        <p class="text-slate-500 text-sm mt-2">共收录 <span id="term-count" class="text-blue-400 font-bold">0</span> 个核心术语</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto">
+        
+        <!-- Category Filter -->
+        <div id="category-filter" class="flex flex-wrap justify-center gap-3 mb-12">
+            <!-- Dynamic Buttons -->
+        </div>
+
+        <!-- Terms Grid -->
+        <div id="terms-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Dynamic Cards -->
+        </div>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+        <div class="glass-card max-w-lg w-full p-8 rounded-2xl relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl">&times;</button>
+            <div id="modal-content">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const data = [
+            {
+                category: "生命周期 (Lifecycle)",
+                terms: [
+                    { name: "Launch", cn: "启动", desc: "程序从存储介质加载到内存并开始执行的过程。侧重于'拉起'一个新程序。", example: "Launch the application on startup." },
+                    { name: "Terminate", cn: "终止", desc: "彻底停止进程并释放所有占用资源。比 Stop 更正式、彻底的结束。", example: "The process was terminated unexpectedly." },
+                    { name: "Suspend", cn: "挂起", desc: "暂时冻结进程状态，保留内存但不消耗CPU。侧重于'状态保留'。", example: "The system will suspend background tasks to save power." },
+                    { name: "Resume", cn: "恢复", desc: "将处于挂起或暂停状态的任务重新激活。", example: "Resume download after network reconnection." },
+                    { name: "Initialize", cn: "初始化", desc: "在程序运行前准备环境、分配变量初值的过程。通常在 Launch 之后立即发生。", example: "Initializing hardware drivers..." },
+                    { name: "Start", cn: "开始/启动", desc: "通用词汇，既可以指启动程序，也可以指开始一个动作。", example: "Start the service." },
+                    { name: "Stop", cn: "停止", desc: "比较温和的停止，通常用于服务 Service 或后台任务。", example: "Stop the background process." },
+                    { name: "Restart", cn: "重启", desc: "停止后再启动，通常用于应用系统更新或修复问题。", example: "Please restart your computer." },
+                    { name: "Kill", cn: "强制终止", desc: "强制杀死进程，比 Terminate 更暴力，通常用于程序无响应时。", example: "Kill the frozen process." },
+                    { name: "Pause", cn: "暂停", desc: "多用于播放器、游戏，侧重于时间上的停顿。", example: "Pause the video playback." },
+                    { name: "Abort", cn: "中止", desc: "侧重于'因为出错了'或者'在完成前'被迫停止。", example: "Connection aborted by peer." },
+                    { name: "Exit", cn: "退出", desc: "通常指用户主动关闭程序或离开当前状态。", example: "Press ESC to exit." },
+                    { name: "Quit", cn: "退出", desc: "同 Exit，通常用于应用程序的菜单选项。", example: "Quit the application." }
+                ]
+            },
+            {
+                category: "状态与流转 (Status)",
+                terms: [
+                    { name: "Pending", cn: "待定/排队", desc: "任务已创建但尚未开始执行，通常在等待资源。", example: "Your request is currently pending." },
+                    { name: "In Progress", cn: "进行中", desc: "任务正在被处理中。", example: "Database migration in progress." },
+                    { name: "Processing", cn: "处理中", desc: "与 In Progress 类似，强调正在执行计算或操作。", example: "Payment processing..." },
+                    { name: "Idle", cn: "空闲", desc: "系统或程序运行正常，但目前没有处理任何任务。", example: "CPU is idle for 90% of the time." },
+                    { name: "Success", cn: "成功", desc: "操作圆满完成，没有发生错误。", example: "Deployment success!" },
+                    { name: "Completed", cn: "已完成", desc: "任务已经执行完毕，强调结束状态。", example: "Task completed successfully." },
+                    { name: "Finished", cn: "已结束", desc: "与 Completed 类似，表示流程已结束。", example: "Build finished with warnings." },
+                    { name: "Failed", cn: "失败", desc: "操作因错误或异常而中断。", example: "Transaction failed: insufficient funds." },
+                    { name: "Error", cn: "错误", desc: "发生了不符合预期的状况，通常伴随错误信息。", example: "An error occurred while saving." },
+                    { name: "Fault", cn: "故障", desc: "系统或组件出现了问题，比 Error 更严重。", example: "System fault detected." },
+                    { name: "Stalled", cn: "卡顿/停滞", desc: "通常指网络或进程卡住了，没有进展。", example: "Download stalled at 50%." },
+                    { name: "Ready", cn: "就绪", desc: "系统或组件已准备好接受指令或执行任务。", example: "System ready." },
+                    { name: "Active", cn: "活跃", desc: "当前正在运行或生效的状态。", example: "Active users: 1,234" }
+                ]
+            },
+            {
+                category: "交互与UI (Interaction)",
+                terms: [
+                    { name: "Dashboard", cn: "仪表板", desc: "集中显示重要信息和控制开关的主界面。", example: "Check the admin dashboard for statistics." },
+                    { name: "Prompt", cn: "提示", desc: "引导用户进行输入或操作的对话框或文本。", example: "A password prompt appeared on the screen." },
+                    { name: "Toggle", cn: "切换开关", desc: "在两种状态（如开/关）之间切换的交互组件。", example: "Toggle dark mode in settings." },
+                    { name: "Placeholder", cn: "占位符", desc: "在输入框为空时显示的临时提示文字。", example: "Enter your email as the placeholder suggests." },
+                    { name: "Tooltip", cn: "工具提示", desc: "鼠标悬停时出现的小文字说明。", example: "Hover to see the tooltip." },
+                    { name: "Dropdown", cn: "下拉菜单", desc: "点击后展开的选项列表。", example: "Select from the dropdown menu." },
+                    { name: "Checkbox", cn: "复选框", desc: "可多选的方形选择框。", example: "Check the boxes to select options." },
+                    { name: "Radio Button", cn: "单选按钮", desc: "只能单选的圆形选择框。", example: "Choose one radio button." },
+                    { name: "Toast", cn: "吐司提示", desc: "界面底部或顶部弹出、几秒后自动消失的消息提醒。", example: "A toast notification appeared." },
+                    { name: "Modal", cn: "模态框", desc: "必须处理完才能操作后面的界面的对话框。", example: "A confirmation modal popped up." },
+                    { name: "Dialog", cn: "对话框", desc: "弹出窗口，用于与用户交互。", example: "Close the dialog to continue." },
+                    { name: "Tab", cn: "标签页", desc: "用于在同一窗口内切换不同内容的界面元素。", example: "Switch to the Settings tab." },
+                    { name: "Sidebar", cn: "侧边栏", desc: "界面左侧或右侧的导航或功能区域。", example: "Collapse the sidebar." }
+                ]
+            },
+            {
+                category: "数据操作 (Data Ops)",
+                terms: [
+                    { name: "Fetch", cn: "获取", desc: "从远程服务器或数据库调取数据。", example: "Fetching latest news from the API." },
+                    { name: "Retrieve", cn: "检索", desc: "从数据库找回数据。", example: "Retrieving user profile..." },
+                    { name: "Sync", cn: "同步", desc: "使两个或多个设备/数据库之间的数据保持一致。", example: "Syncing your files with the cloud." },
+                    { name: "Parse", cn: "解析", desc: "将一种格式的数据（如文本）转换成程序可理解的结构。", example: "Parsing JSON response..." },
+                    { name: "Cache", cn: "缓存", desc: "为了提高速度而临时存储的高频访问数据。", example: "Clear browser cache to see changes." },
+                    { name: "Buffer", cn: "缓冲", desc: "临时存储数据的内存区域，用于平衡速度差异。", example: "Buffering video content..." },
+                    { name: "Import", cn: "导入", desc: "将外部数据引入到当前系统。", example: "Import data from CSV file." },
+                    { name: "Export", cn: "导出", desc: "将系统数据输出到外部文件或格式。", example: "Export report to PDF." },
+                    { name: "Query", cn: "查询", desc: "向数据库提问以获取特定数据。", example: "Executing database query..." },
+                    { name: "Create", cn: "创建", desc: "CRUD 中的 C，新建数据记录。", example: "Create a new user account." },
+                    { name: "Read", cn: "读取", desc: "CRUD 中的 R，查看数据记录。", example: "Read configuration file." },
+                    { name: "Update", cn: "更新", desc: "CRUD 中的 U，修改数据记录。", example: "Update user profile." },
+                    { name: "Delete", cn: "删除", desc: "CRUD 中的 D，移除数据记录。", example: "Delete selected items." },
+                    { name: "CRUD", cn: "增删改查", desc: "Create, Read, Update, Delete 的缩写，数据的四个基本操作。", example: "Implement CRUD operations." },
+                    { name: "Schema", cn: "模式/结构", desc: "数据的组织方式和结构定义。", example: "Database schema updated." },
+                    { name: "Migration", cn: "迁移", desc: "把数据从 A 搬到 B，通常涉及结构变更。", example: "Running database migration..." }
+                ]
+            },
+            {
+                category: "网络与安全 (Network)",
+                terms: [
+                    { name: "Request", cn: "请求", desc: "客户端向服务器发出的指令。", example: "HTTP Request sent." },
+                    { name: "Response", cn: "响应", desc: "服务器对客户端请求的回馈。", example: "Received an error response from the server." },
+                    { name: "Auth", cn: "认证/授权", desc: "验证身份并确定其拥有哪些权限。", example: "Authentication required to access this folder." },
+                    { name: "Token", cn: "令牌", desc: "一种用于身份验证的加密字符串，代替密码的临时通行证。", example: "Your session token has expired." },
+                    { name: "Authenticate", cn: "认证", desc: "证明'你是你'，比如输密码验证身份。", example: "Authenticating user credentials..." },
+                    { name: "Authorize", cn: "授权", desc: "允许你做某事，确定权限范围。", example: "You are not authorized to view this page." },
+                    { name: "Grant", cn: "授予", desc: "给予权限或访问权。", example: "Grant admin privileges." },
+                    { name: "Revoke", cn: "撤销", desc: "收回已授予的权限。", example: "Revoke access token." },
+                    { name: "Login", cn: "登录", desc: "通过验证进入系统。", example: "Please login to continue." },
+                    { name: "Logout", cn: "登出", desc: "退出当前登录状态。", example: "Logout successful." },
+                    { name: "Gateway", cn: "网关", desc: "数据的进出口，连接不同网络的节点。", example: "Default gateway configured." },
+                    { name: "Protocol", cn: "协议", desc: "通信的规则，如 HTTP, TCP。", example: "Using HTTPS protocol." },
+                    { name: "Handshake", cn: "握手", desc: "建立连接的过程。", example: "SSL handshake completed." },
+                    { name: "Timeout", cn: "超时", desc: "等待时间超过设定阈值，没有收到回应。", example: "Connection timeout." },
+                    { name: "Proxy", cn: "代理", desc: "中间服务器，转发客户端请求。", example: "Configure proxy settings." },
+                    { name: "Payload", cn: "负载", desc: "实际传输的有效数据内容。", example: "Request payload too large." }
+                ]
+            },
+            {
+                category: "配置与设置 (Config)",
+                terms: [
+                    { name: "Configure", cn: "配置", desc: "设置软件或系统的参数和选项。", example: "Configure network settings." },
+                    { name: "Settings", cn: "设置", desc: "软件的配置选项界面。", example: "Open Settings menu." },
+                    { name: "Preferences", cn: "偏好设置", desc: "用户个人喜好相关的设置。", example: "User preferences saved." },
+                    { name: "Options", cn: "选项", desc: "可供选择的配置项。", example: "Advanced options available." },
+                    { name: "Default", cn: "默认", desc: "预设的初始值或行为。", example: "Restore default settings." },
+                    { name: "Custom", cn: "自定义", desc: "用户自行定义的配置。", example: "Create custom profile." },
+                    { name: "Trigger", cn: "触发", desc: "引发某个动作或事件。", example: "Trigger the workflow." },
+                    { name: "Submit", cn: "提交", desc: "确认并发送输入的数据或操作。", example: "Click Submit to save changes." },
+                    { name: "Commit", cn: "提交", desc: "在版本控制中保存当前进度。", example: "Commit changes to repository." },
+                    { name: "Rollback", cn: "回滚", desc: "恢复到之前的状态或版本。", example: "Rollback to previous version." },
+                    { name: "Revert", cn: "还原", desc: "撤销最近的更改。", example: "Revert last commit." }
+                ]
+            },
+            {
+                category: "错误与调试 (Debug)",
+                terms: [
+                    { name: "Bug", cn: "漏洞/缺陷", desc: "软件中的错误或问题。", example: "Report a bug." },
+                    { name: "Debug", cn: "调试", desc: "查找和修复错误的过程。", example: "Debugging the application." },
+                    { name: "Exception", cn: "异常", desc: "程序运行中遇到了没想到的情况。", example: "Unhandled exception occurred." },
+                    { name: "Trace", cn: "追踪", desc: "查看错误是怎么一步步发生的路径。", example: "Stack trace available." },
+                    { name: "Stack Trace", cn: "堆栈追踪", desc: "程序执行路径的详细记录，用于定位错误。", example: "Print stack trace." },
+                    { name: "Crash", cn: "崩溃", desc: "程序非正常终止。", example: "Application crashed unexpectedly." },
+                    { name: "Fallback", cn: "回退方案", desc: "如果 A 方案失败，自动用 B 方案补上。", example: "Using fallback method." },
+                    { name: "Deprecated", cn: "已废弃", desc: "这个功能老了，建议别用。", example: "This API is deprecated." },
+                    { name: "Warning", cn: "警告", desc: "不会导致失败但需要注意的问题。", example: "Compilation warning." },
+                    { name: "Critical", cn: "严重", desc: "会导致系统故障的严重问题。", example: "Critical error detected." },
+                    { name: "Log", cn: "日志", desc: "系统运行记录，用于排查问题。", example: "Check the error log." }
+                ]
+            },
+            {
+                category: "版本控制 (Git)",
+                terms: [
+                    { name: "Commit", cn: "提交", desc: "保存当前代码进度到版本库。", example: "Commit your changes." },
+                    { name: "Push", cn: "推送", desc: "把本地代码上传到远程仓库。", example: "Push to origin/main." },
+                    { name: "Pull", cn: "拉取", desc: "从远程仓库下载最新代码。", example: "Pull latest changes." },
+                    { name: "Merge", cn: "合并", desc: "把两个人的工作合在一起。", example: "Merge pull request." },
+                    { name: "Branch", cn: "分支", desc: "在主路之外开辟的小路，用于并行开发。", example: "Create a new branch." },
+                    { name: "Conflict", cn: "冲突", desc: "两个人改了同一行代码，需要手动解决。", example: "Resolve merge conflict." },
+                    { name: "Checkout", cn: "检出", desc: "切换版本或分支。", example: "Checkout to feature branch." },
+                    { name: "Clone", cn: "克隆", desc: "复制远程仓库到本地。", example: "Clone the repository." },
+                    { name: "Fork", cn: "分叉", desc: "复制一份代码库到自己的账户。", example: "Fork the project." },
+                    { name: "Pull Request", cn: "合并请求", desc: "请求将代码合并到主分支。", example: "Create a pull request." }
+                ]
+            },
+            {
+                category: "云计算与部署 (Cloud)",
+                terms: [
+                    { name: "Deploy", cn: "部署", desc: "把写好的代码放到服务器上运行。", example: "Deploy to production." },
+                    { name: "Instance", cn: "实例", desc: "软件运行的一个具体'分身'。", example: "Launch a new instance." },
+                    { name: "Host", cn: "主机/托管", desc: "软件跑在谁的机器上。", example: "Hosted on AWS." },
+                    { name: "Cluster", cn: "集群", desc: "一堆机器一起干活。", example: "Kubernetes cluster." },
+                    { name: "Container", cn: "容器", desc: "把软件打包在一个独立的小格子里运行。", example: "Docker container." },
+                    { name: "Pipeline", cn: "流水线", desc: "自动化处理流程。", example: "CI/CD pipeline." },
+                    { name: "Allocate", cn: "分配", desc: "分配内存或资源。", example: "Allocate 2GB RAM." },
+                    { name: "Release", cn: "发布", desc: "正式推出新版本。", example: "New version released." },
+                    { name: "Staging", cn: "预发布环境", desc: "用来做最后的测试，不影响真实数据。", example: "Deploy to staging first." },
+                    { name: "Production", cn: "生产环境", desc: "真实用户在用的环境。", example: "Push to production." },
+                    { name: "Sandbox", cn: "沙箱", desc: "隔离的测试环境。", example: "Run in sandbox mode." }
+                ]
+            },
+            {
+                category: "性能与质量 (Quality)",
+                terms: [
+                    { name: "Robust", cn: "健壮性", desc: "指软件不容易崩溃。", example: "Build robust applications." },
+                    { name: "Scalable", cn: "可扩展性", desc: "用户多的时候能不能扛住。", example: "Highly scalable architecture." },
+                    { name: "Latency", cn: "延迟", desc: "发出指令到收到响应的时间差，反应快不快。", example: "Low latency network." },
+                    { name: "Throughput", cn: "吞吐量", desc: "单位时间内能处理多少任务。", example: "High throughput system." },
+                    { name: "Bandwidth", cn: "带宽", desc: "数据传输的容量。", example: "Bandwidth limit exceeded." },
+                    { name: "Overhead", cn: "额外开销", desc: "为了运行这个功能，系统多花了多少资源。", example: "Minimal overhead." },
+                    { name: "Benchmark", cn: "基准测试", desc: "跑分，性能测试。", example: "Run benchmark tests." },
+                    { name: "Efficiency", cn: "效率", desc: "资源利用的有效性。", example: "Improve CPU efficiency." },
+                    { name: "Compatibility", cn: "兼容性", desc: "与其他系统或版本协同工作的能力。", example: "Backward compatibility." },
+                    { name: "Accessibility", cn: "无障碍性", desc: "残障人士是否方便使用。", example: "Accessibility features." }
+                ]
+            },
+            {
+                category: "开发方法论 (Dev Method)",
+                terms: [
+                    { name: "Agile", cn: "敏捷开发", desc: "迭代式的开发方法。", example: "Agile methodology." },
+                    { name: "Scrum", cn: "Scrum", desc: "敏捷开发的一种具体实践框架。", example: "Daily scrum meeting." },
+                    { name: "Backlog", cn: "待办清单", desc: "还没做的功能列表。", example: "Product backlog." },
+                    { name: "Sprint", cn: "冲刺", desc: "通常指两周一个的开发周期。", example: "Sprint planning." },
+                    { name: "Milestone", cn: "里程碑", desc: "项目中的重要节点。", example: "Reach milestone 1." },
+                    { name: "Refactor", cn: "重构", desc: "不改变功能，只是把代码写得漂亮点。", example: "Refactor the code." },
+                    { name: "Invoke", cn: "调用", desc: "执行某个函数或方法。", example: "Invoke the callback." },
+                    { name: "Callback", cn: "回调", desc: "某个操作完成后执行的函数。", example: "Register a callback." }
+                ]
+            },
+            {
+                category: "加密与安全 (Security)",
+                terms: [
+                    { name: "Encryption", cn: "加密", desc: "将数据转换为不可读形式。", example: "End-to-end encryption." },
+                    { name: "Decryption", cn: "解密", desc: "将加密数据还原为可读形式。", example: "Decryption key required." },
+                    { name: "Hash", cn: "哈希/散列", desc: "数据的数字指纹。", example: "Password hash." },
+                    { name: "Credential", cn: "凭据", desc: "账号密码的总称。", example: "Invalid credentials." },
+                    { name: "Vulnerability", cn: "漏洞", desc: "软件的安全弱点。", example: "Security vulnerability found." },
+                    { name: "Phishing", cn: "网络钓鱼", desc: "通过伪装骗取用户信息的攻击。", example: "Phishing email detected." },
+                    { name: "Firewall", cn: "防火墙", desc: "网络安全屏障。", example: "Configure firewall rules." },
+                    { name: "SSL/TLS", cn: "安全传输协议", desc: "加密网络通信的协议。", example: "SSL certificate." }
+                ]
+            },
+            {
+                category: "架构模式 (Architecture)",
+                terms: [
+                    { name: "Monolith", cn: "单体架构", desc: "所有功能揉在一起的传统架构。", example: "Monolithic application." },
+                    { name: "Microservices", cn: "微服务", desc: "功能拆分成一个个独立的小模块。", example: "Microservices architecture." },
+                    { name: "Serverless", cn: "无服务器", desc: "无需管理服务器的架构模式。", example: "Serverless functions." },
+                    { name: "Decoupling", cn: "解耦", desc: "让不同功能之间减少依赖。", example: "Decouple the components." },
+                    { name: "Middleware", cn: "中间件", desc: "连接两个不同软件的'胶水'。", example: "Express middleware." },
+                    { name: "Legacy", cn: "遗产系统", desc: "虽然老旧但还在运行的古董代码。", example: "Legacy system migration." },
+                    { name: "API", cn: "应用程序接口", desc: "软件之间对话的窗口。", example: "REST API endpoint." },
+                    { name: "SDK", cn: "开发工具包", desc: "软件开发工具包。", example: "Install the SDK." }
+                ]
+            },
+            {
+                category: "文档与法律 (Docs/Legal)",
+                terms: [
+                    { name: "Changelog", cn: "更新日志", desc: "记录软件版本变更的文档。", example: "See CHANGELOG.md" },
+                    { name: "Release Notes", cn: "发布说明", desc: "新版本的特性说明文档。", example: "Read release notes." },
+                    { name: "README", cn: "读我文件", desc: "软件的使用说明门面。", example: "Check the README." },
+                { name: "Compliance", cn: "合规性", desc: "是否符合政府规定，如 GDPR 隐私协议。", example: "GDPR compliance." },
+                    { name: "Terms of Service", cn: "服务条款", desc: "使用软件的法律协议。", example: "Accept terms of service." },
+                    { name: "EULA", cn: "最终用户许可协议", desc: "那些你从来不看直接点同意的条款。", example: "EULA agreement." },
+                    { name: "Open Source", cn: "开源", desc: "源代码公开，可自由使用修改。", example: "Open source software." },
+                    { name: "Proprietary", cn: "专有软件", desc: "闭源的、收费的软件。", example: "Proprietary license." },
+                    { name: "Freemium", cn: "免费增值", desc: "基础功能免费，高级功能收费。", example: "Freemium model." }
+                ]
+            }
+        ];
+
+        let currentCategory = "全部";
+
+        function init() {
+            renderFilter();
+            renderGrid();
+            updateTermCount();
+        }
+
+        function updateTermCount() {
+            let count = 0;
+            data.forEach(cat => count += cat.terms.length);
+            document.getElementById('term-count').textContent = count;
+        }
+
+        function renderFilter() {
+            const filterContainer = document.getElementById('category-filter');
+            const categories = ["全部", ...data.map(d => d.category)];
+            
+            filterContainer.innerHTML = categories.map(cat => `
+                <button onclick="setCategory('${cat}')" 
+                        class="category-btn px-4 py-2 rounded-full border border-slate-700 hover:border-blue-400 transition-all text-sm ${currentCategory === cat ? 'active' : ''}">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            renderFilter();
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('terms-grid');
+            let termsToShow = [];
+
+            if (currentCategory === "全部") {
+                data.forEach(cat => termsToShow.push(...cat.terms.map(t => ({...t, category: cat.category}))));
+            } else {
+                termsToShow = data.find(d => d.category === currentCategory).terms.map(t => ({...t, category: currentCategory}));
+            }
+
+            grid.innerHTML = termsToShow.map(term => `
+                <div onclick="showDetail('${term.name}')" class="glass-card p-6 rounded-xl cursor-pointer group">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-blue-400 group-hover:text-blue-300">${term.name}</h3>
+                        <span class="text-xs uppercase tracking-widest text-slate-500 font-semibold">${term.cn}</span>
+                    </div>
+                    <p class="text-slate-400 text-sm line-clamp-2">${term.desc}</p>
+                    <div class="mt-3">
+                        <span class="text-xs text-slate-600 bg-slate-800 px-2 py-1 rounded">${term.category || currentCategory}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showDetail(termName) {
+            let term;
+            let categoryName;
+            data.forEach(cat => {
+                const found = cat.terms.find(t => t.name === termName);
+                if (found) {
+                    term = found;
+                    categoryName = cat.category;
+                }
+            });
+
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <span class="term-tag text-xs px-2 py-1 rounded mb-4 inline-block">${categoryName}</span>
+                <h2 class="text-3xl font-bold text-white mb-1">${term.name}</h2>
+                <h4 class="text-blue-400 mb-6 font-medium">${term.cn}</h4>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-slate-300 leading-relaxed">${term.desc}</p>
+                    </div>
+                    <div class="bg-black/30 p-4 rounded-lg border border-white/5">
+                        <p class="text-xs text-slate-500 uppercase mb-2">Usage Example</p>
+                        <p class="text-emerald-400 font-mono italic">"${term.example}"</p>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) closeModal();
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') closeModal();
+        });
+
+        init();
+    </script>
+</body>
+</html>
