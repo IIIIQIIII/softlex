@@ -100,10 +100,22 @@
 <body class="p-4 md:p-8 min-h-screen">
 
     <!-- Header -->
-    <header class="max-w-7xl mx-auto mb-12 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400 mb-4">
-            Software Lexicon Visualizer
-        </h1>
+    <header class="max-w-7xl mx-auto mb-12 text-center relative">
+        <!-- GitHub Link -->
+        <a href="https://github.com/IIIIQIIII/softlex" target="_blank" rel="noopener noreferrer"
+           class="absolute top-0 right-0 text-slate-400 hover:text-white transition-colors"
+           title="View on GitHub">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+        </a>
+
+        <!-- Softlex Branding -->
+        <div class="mb-4">
+            <h1 class="text-5xl md:text-6xl font-bold text-blue-400 mb-2">Softlex</h1>
+            <p class="text-xl md:text-2xl text-slate-300">Software Lexicon Visualizer</p>
+        </div>
+
         <p class="text-slate-400 text-lg">探索软件世界的"黑话"与核心术语 | 掌握80%常用软件英语</p>
         <p class="text-slate-500 text-sm mt-2">共收录 <span id="term-count" class="text-blue-400 font-bold">0</span> 个核心术语</p>
     </header>
@@ -359,6 +371,182 @@
                     { name: "Open Source", cn: "开源", desc: "源代码公开，可自由使用修改。", example: "Open source software." },
                     { name: "Proprietary", cn: "专有软件", desc: "闭源的、收费的软件。", example: "Proprietary license." },
                     { name: "Freemium", cn: "免费增值", desc: "基础功能免费，高级功能收费。", example: "Freemium model." }
+                ]
+            },
+            {
+                category: "前端框架 (Frontend Frameworks)",
+                terms: [
+                    { name: "React", cn: "React", desc: "Facebook开发的用于构建用户界面的JavaScript库，采用组件化和声明式编程。", example: "Build interactive UIs with React." },
+                    { name: "Vue", cn: "Vue.js", desc: "渐进式JavaScript框架，易学易用，适合构建单页应用。", example: "Vue.js is progressive framework." },
+                    { name: "Angular", cn: "Angular", desc: "Google开发的完整前端框架，适合大型企业级应用。", example: "Enterprise apps built with Angular." },
+                    { name: "Next.js", cn: "Next.js", desc: "基于React的服务端渲染框架，支持SSR和静态生成。", example: "Next.js enables server-side rendering." },
+                    { name: "Nuxt.js", cn: "Nuxt.js", desc: "基于Vue的服务端渲染框架，简化Vue应用开发。", example: "Build Vue apps with Nuxt.js." },
+                    { name: "Svelte", cn: "Svelte", desc: "编译时框架，生成高效的原生JavaScript代码。", example: "Svelte compiles at build time." },
+                    { name: "Remix", cn: "Remix", desc: "现代全栈Web框架，专注于Web标准和用户体验。", example: "Build better websites with Remix." },
+                    { name: "Solid.js", cn: "Solid.js", desc: "响应式JavaScript库，性能极佳，类似React但更快。", example: "Solid.js offers fine-grained reactivity." }
+                ]
+            },
+            {
+                category: "后端框架 (Backend Frameworks)",
+                terms: [
+                    { name: "Express", cn: "Express", desc: "Node.js最流行的Web应用框架，简洁灵活。", example: "Build APIs with Express." },
+                    { name: "Django", cn: "Django", desc: "Python全栈Web框架，内置ORM、管理后台等功能。", example: "Django is batteries-included framework." },
+                    { name: "Flask", cn: "Flask", desc: "Python轻量级Web框架，灵活可扩展。", example: "Flask is a micro web framework." },
+                    { name: "Spring Boot", cn: "Spring Boot", desc: "Java企业级应用框架，简化Spring应用开发。", example: "Enterprise Java with Spring Boot." },
+                    { name: "FastAPI", cn: "FastAPI", desc: "现代高性能Python Web框架，自动生成API文档。", example: "FastAPI is fast and modern." },
+                    { name: "NestJS", cn: "NestJS", desc: "基于TypeScript的Node.js框架，模块化架构。", example: "Build scalable server apps with NestJS." },
+                    { name: "Ruby on Rails", cn: "Rails", desc: "Ruby语言的全栈Web框架，约定优于配置。", example: "Rails follows convention over configuration." },
+                    { name: "Laravel", cn: "Laravel", desc: "PHP现代Web框架，优雅的语法和丰富的生态。", example: "Laravel is elegant PHP framework." }
+                ]
+            },
+            {
+                category: "数据库 (Databases)",
+                terms: [
+                    { name: "MySQL", cn: "MySQL", desc: "开源关系型数据库，广泛用于Web应用。", example: "MySQL is popular relational database." },
+                    { name: "PostgreSQL", cn: "PostgreSQL", desc: "功能强大的开源关系型数据库，支持复杂查询。", example: "PostgreSQL supports advanced features." },
+                    { name: "MongoDB", cn: "MongoDB", desc: "流行的NoSQL文档数据库，存储JSON格式数据。", example: "MongoDB stores documents in JSON format." },
+                    { name: "Redis", cn: "Redis", desc: "内存数据库，常用于缓存和消息队列。", example: "Redis is in-memory data store." },
+                    { name: "SQLite", cn: "SQLite", desc: "轻量级嵌入式数据库，无需服务器。", example: "SQLite is self-contained database." },
+                    { name: "Elasticsearch", cn: "Elasticsearch", desc: "分布式搜索和分析引擎。", example: "Search with Elasticsearch." },
+                    { name: "Supabase", cn: "Supabase", desc: "开源的Firebase替代品，基于PostgreSQL。", example: "Supabase is open source Firebase alternative." },
+                    { name: "DynamoDB", cn: "DynamoDB", desc: "AWS提供的NoSQL数据库服务。", example: "DynamoDB is AWS NoSQL service." }
+                ]
+            },
+            {
+                category: "开发工具 (Dev Tools)",
+                terms: [
+                    { name: "Webpack", cn: "Webpack", desc: "模块打包工具，将多个文件打包成少数文件。", example: "Bundle modules with Webpack." },
+                    { name: "Vite", cn: "Vite", desc: "下一代前端构建工具，开发速度极快。", example: "Vite offers lightning fast HMR." },
+                    { name: "Docker", cn: "Docker", desc: "容器化平台，打包应用及其依赖。", example: "Containerize apps with Docker." },
+                    { name: "VS Code", cn: "VS Code", desc: "微软开发的免费代码编辑器，功能强大。", example: "Code in VS Code." },
+                    { name: "ESLint", cn: "ESLint", desc: "JavaScript代码检查工具，发现并修复问题。", example: "Lint JavaScript with ESLint." },
+                    { name: "Prettier", cn: "Prettier", desc: "代码格式化工具，统一代码风格。", example: "Format code with Prettier." },
+                    { name: "Postman", cn: "Postman", desc: "API开发和测试工具。", example: "Test APIs with Postman." },
+                    { name: "Jest", cn: "Jest", desc: "JavaScript测试框架，简单易用。", example: "Write tests with Jest." },
+                    { name: "Cypress", cn: "Cypress", desc: "现代端到端测试框架。", example: "E2E testing with Cypress." }
+                ]
+            },
+            {
+                category: "编程语言 (Languages)",
+                terms: [
+                    { name: "JavaScript", cn: "JavaScript", desc: "Web开发的核心语言，运行在浏览器和服务器。", example: "JavaScript powers the web." },
+                    { name: "TypeScript", cn: "TypeScript", desc: "JavaScript的超集，添加了静态类型系统。", example: "TypeScript adds types to JavaScript." },
+                    { name: "Python", cn: "Python", desc: "简洁易学的编程语言，广泛用于数据科学和Web开发。", example: "Python is beginner-friendly." },
+                    { name: "Go", cn: "Go/Golang", desc: "Google开发的高性能语言，适合并发编程。", example: "Go excels at concurrent programming." },
+                    { name: "Rust", cn: "Rust", desc: "系统编程语言，安全且高性能。", example: "Rust guarantees memory safety." },
+                    { name: "Java", cn: "Java", desc: "跨平台的面向对象语言，企业应用首选。", example: "Java runs anywhere." },
+                    { name: "C#", cn: "C Sharp", desc: "微软开发的现代面向对象语言。", example: "C# is modern object-oriented language." },
+                    { name: "Swift", cn: "Swift", desc: "Apple开发的iOS和macOS应用开发语言。", example: "Build iOS apps with Swift." },
+                    { name: "Kotlin", cn: "Kotlin", desc: "现代JVM语言，Android开发首选。", example: "Kotlin is official Android language." }
+                ]
+            },
+            {
+                category: "前端概念 (Frontend Concepts)",
+                terms: [
+                    { name: "DOM", cn: "文档对象模型", desc: "浏览器将HTML文档解析成的树形结构。", example: "Manipulate DOM with JavaScript." },
+                    { name: "Virtual DOM", cn: "虚拟DOM", desc: "内存中的DOM副本，用于优化页面更新性能。", example: "React uses Virtual DOM." },
+                    { name: "SSR", cn: "服务端渲染", desc: "在服务器端生成HTML，提升首屏加载速度和SEO。", example: "Next.js supports SSR." },
+                    { name: "CSR", cn: "客户端渲染", desc: "在浏览器端用JavaScript生成HTML。", example: "SPAs use CSR." },
+                    { name: "SSG", cn: "静态站点生成", desc: "构建时预渲染页面为静态HTML。", example: "Generate static sites with SSG." },
+                    { name: "Hydration", cn: "注水/激活", desc: "为服务端渲染的HTML添加交互功能。", example: "React hydrates server-rendered HTML." },
+                    { name: "Hooks", cn: "钩子", desc: "React函数组件中使用状态和副作用的方式。", example: "Use React Hooks in functional components." },
+                    { name: "Props", cn: "属性", desc: "父组件传递给子组件的数据。", example: "Pass data via props." },
+                    { name: "State", cn: "状态", desc: "组件内部管理的可变数据。", example: "Manage component state." },
+                    { name: "Routing", cn: "路由", desc: "根据URL显示不同页面的机制。", example: "Handle navigation with routing." },
+                    { name: "SPA", cn: "单页应用", desc: "只有一个HTML页面，通过JavaScript动态更新内容。", example: "Build SPAs with React." },
+                    { name: "PWA", cn: "渐进式Web应用", desc: "结合Web和原生应用优点的应用形式。", example: "PWAs work offline." },
+                    { name: "Responsive Design", cn: "响应式设计", desc: "适配不同屏幕尺寸的设计方法。", example: "Build responsive layouts." }
+                ]
+            },
+            {
+                category: "后端概念 (Backend Concepts)",
+                terms: [
+                    { name: "REST", cn: "REST架构", desc: "基于HTTP的API设计风格，使用标准HTTP方法。", example: "Design RESTful APIs." },
+                    { name: "GraphQL", cn: "GraphQL", desc: "查询语言和运行时，客户端可精确请求所需数据。", example: "Query data with GraphQL." },
+                    { name: "WebSocket", cn: "WebSocket", desc: "全双工通信协议，实现实时数据传输。", example: "Real-time chat with WebSocket." },
+                    { name: "Middleware", cn: "中间件", desc: "处理请求和响应之间的函数，用于认证、日志等。", example: "Add authentication middleware." },
+                    { name: "ORM", cn: "对象关系映射", desc: "用对象操作数据库，无需写SQL。", example: "Use ORM to query database." },
+                    { name: "JWT", cn: "JSON Web Token", desc: "用于身份验证的JSON格式令牌。", example: "Authenticate with JWT." },
+                    { name: "CORS", cn: "跨域资源共享", desc: "允许不同域名之间的资源访问。", example: "Enable CORS for API." },
+                    { name: "Rate Limiting", cn: "速率限制", desc: "限制用户在一定时间内的请求次数。", example: "Implement rate limiting." },
+                    { name: "Load Balancer", cn: "负载均衡器", desc: "将流量分配到多个服务器。", example: "Distribute traffic with load balancer." },
+                    { name: "Caching Strategy", cn: "缓存策略", desc: "决定何时、如何缓存数据的方法。", example: "Optimize with caching strategy." },
+                    { name: "Message Queue", cn: "消息队列", desc: "异步处理任务的缓冲区。", example: "Process jobs with message queue." },
+                    { name: "Microservices", cn: "微服务", desc: "将应用拆分成独立可部署的小服务。", example: "Build with microservices architecture." }
+                ]
+            },
+            {
+                category: "CSS与样式 (CSS & Styling)",
+                terms: [
+                    { name: "Tailwind CSS", cn: "Tailwind CSS", desc: "实用优先的CSS框架，通过类名快速构建界面。", example: "Style with Tailwind utility classes." },
+                    { name: "Bootstrap", cn: "Bootstrap", desc: "流行的CSS框架，提供预制组件和网格系统。", example: "Build responsive sites with Bootstrap." },
+                    { name: "Sass/SCSS", cn: "Sass", desc: "CSS预处理器，支持变量、嵌套等高级特性。", example: "Write modular CSS with Sass." },
+                    { name: "CSS-in-JS", cn: "CSS-in-JS", desc: "在JavaScript中编写CSS的方法。", example: "Style components with CSS-in-JS." },
+                    { name: "Styled Components", cn: "样式组件", desc: "React的CSS-in-JS库。", example: "Create styled components." },
+                    { name: "Flexbox", cn: "弹性盒子", desc: "一维布局系统，用于排列元素。", example: "Layout with Flexbox." },
+                    { name: "Grid", cn: "网格布局", desc: "二维布局系统，创建复杂网格。", example: "Design layouts with CSS Grid." },
+                    { name: "Animation", cn: "动画", desc: "CSS或JS实现的视觉过渡效果。", example: "Add smooth animations." }
+                ]
+            },
+            {
+                category: "运行时环境 (Runtimes)",
+                terms: [
+                    { name: "Node.js", cn: "Node.js", desc: "基于Chrome V8引擎的JavaScript运行时，让JS可以在服务器端运行。", example: "Build backend with Node.js." },
+                    { name: "Bun", cn: "Bun", desc: "极速的JavaScript运行时、打包工具和包管理器，性能远超Node.js。", example: "Bun is all-in-one JavaScript runtime." },
+                    { name: "Deno", cn: "Deno", desc: "安全的TypeScript/JavaScript运行时，Node.js创始人的新作品。", example: "Deno is secure by default." },
+                    { name: "V8", cn: "V8引擎", desc: "Google开发的高性能JavaScript引擎，用于Chrome和Node.js。", example: "V8 powers Chrome and Node.js." },
+                    { name: "JVM", cn: "Java虚拟机", desc: "运行Java字节码的虚拟机。", example: "Java runs on JVM." },
+                    { name: "WebAssembly", cn: "WebAssembly", desc: "浏览器中运行的低级字节码，性能接近原生。", example: "Run native code with WebAssembly." }
+                ]
+            },
+            {
+                category: "云服务平台 (Cloud Platforms)",
+                terms: [
+                    { name: "AWS", cn: "亚马逊云", desc: "Amazon Web Services，全球最大的云服务提供商。", example: "Deploy on AWS." },
+                    { name: "Azure", cn: "微软云", desc: "微软提供的云计算平台和服务。", example: "Host apps on Azure." },
+                    { name: "Google Cloud", cn: "谷歌云", desc: "Google提供的云计算服务，简称GCP。", example: "Use Google Cloud Platform." },
+                    { name: "Cloudflare", cn: "Cloudflare", desc: "CDN和网络安全服务提供商，也提供边缘计算平台Workers。", example: "Protect site with Cloudflare." },
+                    { name: "Vercel", cn: "Vercel", desc: "前端部署平台，Next.js开发公司，部署速度极快。", example: "Deploy Next.js on Vercel." },
+                    { name: "Netlify", cn: "Netlify", desc: "静态网站和JAMstack应用的部署平台。", example: "Host static sites on Netlify." },
+                    { name: "Heroku", cn: "Heroku", desc: "简单易用的云平台，支持多种编程语言。", example: "Deploy apps to Heroku." },
+                    { name: "DigitalOcean", cn: "DigitalOcean", desc: "面向开发者的云基础设施提供商。", example: "Spin up droplets on DigitalOcean." },
+                    { name: "Railway", cn: "Railway", desc: "现代化的应用部署平台，开发体验极佳。", example: "Deploy instantly with Railway." },
+                    { name: "Render", cn: "Render", desc: "统一的云平台，部署Web应用、静态站点和数据库。", example: "Build and run apps on Render." }
+                ]
+            },
+            {
+                category: "包管理器 (Package Managers)",
+                terms: [
+                    { name: "npm", cn: "npm", desc: "Node.js默认的包管理器，全球最大的软件注册中心。", example: "Install packages with npm." },
+                    { name: "yarn", cn: "Yarn", desc: "Facebook开发的包管理器，速度快且可靠。", example: "Use Yarn for faster installs." },
+                    { name: "pnpm", cn: "pnpm", desc: "高效的包管理器，节省磁盘空间，安装速度快。", example: "pnpm saves disk space." },
+                    { name: "Homebrew", cn: "Homebrew", desc: "macOS和Linux的包管理器。", example: "Install software with Homebrew." },
+                    { name: "pip", cn: "pip", desc: "Python的包管理工具。", example: "Install Python packages with pip." },
+                    { name: "Composer", cn: "Composer", desc: "PHP的依赖管理工具。", example: "Manage PHP dependencies with Composer." }
+                ]
+            },
+            {
+                category: "构建与打包 (Build Tools)",
+                terms: [
+                    { name: "Turbopack", cn: "Turbopack", desc: "Vercel开发的下一代打包工具，用Rust编写，极速构建。", example: "Next.js uses Turbopack." },
+                    { name: "esbuild", cn: "esbuild", desc: "用Go编写的超快JavaScript打包工具。", example: "Bundle with esbuild." },
+                    { name: "Rollup", cn: "Rollup", desc: "专注于ES模块的打包工具，适合库开发。", example: "Bundle libraries with Rollup." },
+                    { name: "Parcel", cn: "Parcel", desc: "零配置的Web应用打包工具。", example: "Parcel requires zero config." },
+                    { name: "Babel", cn: "Babel", desc: "JavaScript编译器，将新语法转换为兼容旧浏览器的代码。", example: "Transpile code with Babel." },
+                    { name: "SWC", cn: "SWC", desc: "用Rust编写的超快JavaScript/TypeScript编译器。", example: "Compile with SWC." },
+                    { name: "TypeScript Compiler", cn: "TS编译器", desc: "将TypeScript编译为JavaScript的工具，简称tsc。", example: "Compile TypeScript with tsc." }
+                ]
+            },
+            {
+                category: "监控与分析 (Monitoring)",
+                terms: [
+                    { name: "Sentry", cn: "Sentry", desc: "错误追踪和性能监控平台。", example: "Track errors with Sentry." },
+                    { name: "LogRocket", cn: "LogRocket", desc: "前端监控工具，记录用户会话和错误。", example: "Debug with LogRocket." },
+                    { name: "Datadog", cn: "Datadog", desc: "云规模的监控和分析平台。", example: "Monitor infrastructure with Datadog." },
+                    { name: "New Relic", cn: "New Relic", desc: "应用性能监控APM平台。", example: "Track performance with New Relic." },
+                    { name: "Google Analytics", cn: "谷歌分析", desc: "网站流量和用户行为分析工具。", example: "Analyze traffic with Google Analytics." },
+                    { name: "Mixpanel", cn: "Mixpanel", desc: "产品分析平台，追踪用户行为。", example: "Track user events with Mixpanel." },
+                    { name: "Prometheus", cn: "Prometheus", desc: "开源监控和告警系统。", example: "Monitor metrics with Prometheus." }
                 ]
             }
         ];
